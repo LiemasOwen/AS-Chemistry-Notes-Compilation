@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambridge AS Level Chemistry (9701) — Owen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-block">
+            <div class="badge-row">
+              <span class="syllabus-badge" id="syllabus-badge">Syllabus 9701</span>
+              <span class="student-pill" id="student-pill">Student: Owen</span>
+              <span class="status-streak-pill" id="status-streak-pill">Study Streak: 1 day</span>
+            </div>
+            <h1 class="course-title" id="course-title">Cambridge AS Level Chemistry</h1>
+            <p class="course-subtitle" id="course-subtitle">Notes &amp; Past Paper Compilation</p>
+          </div>
+          <div class="summary-stats" aria-label="Compilation overview">
+            <div class="stat-chip">
+              <span class="stat-value" id="stat-chapters">22</span>
+              <span class="stat-label">Chapters</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-value" id="stat-papers">8</span>
+              <span class="stat-label">Past Papers</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="tab-nav" role="tablist" aria-label="Study Compilation Sections">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            id="tab-notes"
+            aria-selected="true"
+            aria-controls="panel-notes"
+            data-tab="notes"
+          >
+            Chapter Notes (01–22)
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-papers"
+            aria-selected="false"
+            aria-controls="panel-papers"
+            data-tab="papers"
+          >
+            Completed Past Papers
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-ailogs"
+            aria-selected="false"
+            aria-controls="panel-ailogs"
+            data-tab="ailogs"
+          >
+            Past Paper AI Logs
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-youtube"
+            aria-selected="false"
+            aria-controls="panel-youtube"
+            data-tab="youtube"
+          >
+            YouTube Resources
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Tab 1: Chapter Notes (Topics 01-22) -->
+      <section
+        id="panel-notes"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-notes"
+      >
+        <div class="section-intro">
+          <div>
+            <h2 class="section-heading">Chapter Notes (Topics 01–22)</h2>
+            <p class="section-description">
+              Complete Cambridge International AS Level Chemistry (9701) revision notes organized by syllabus topic and strand.
+            </p>
+          </div>
+          <span class="result-count" id="notes-count">Showing 22 of 22 chapters</span>
+        </div>
+
+        <div class="notes-toolbar" aria-label="Filter and search chapter notes">
+          <div class="strand-pills" id="strand-filters" role="group" aria-label="Filter by syllabus strand">
+            <button type="button" class="filter-pill is-active" data-strand="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-strand="Physical Chemistry" aria-pressed="false">Physical Chemistry</button>
+            <button type="button" class="filter-pill" data-strand="Inorganic Chemistry" aria-pressed="false">Inorganic Chemistry</button>
+            <button type="button" class="filter-pill" data-strand="Organic Chemistry" aria-pressed="false">Organic Chemistry</button>
+            <button type="button" class="filter-pill" data-strand="Analysis" aria-pressed="false">Analysis</button>
+          </div>
+
+          <div class="search-box">
+            <label for="notes-search" class="sr-only">Search chapter notes by topic, title, or keyword</label>
+            <input
+              type="search"
+              id="notes-search"
+              class="search-input"
+              placeholder="Search topics or keywords (e.g., bonding, enthalpy, IR)..."
+              autocomplete="off"
+            >
+            <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="card-grid notes-grid" id="notes-grid"></div>
+        <div class="empty-state" id="notes-empty" hidden>
+          <p class="empty-title">No matching chapters found</p>
+          <p class="empty-subtitle">Try clearing your search query or switching back to the All strand filter.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- Tab 2: Completed Past Papers -->
+      <section
+        id="panel-papers"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-papers"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <h2 class="section-heading">Completed Past Papers</h2>
+            <p class="section-description">
+              Worked Cambridge AS Level Chemistry (9701) question papers and in-school AS Prelim mock exams.
+            </p>
+          </div>
+          <span class="result-count" id="papers-count"></span>
+        </div>
+
+        <div class="filter-bar-simple" id="papers-filters" role="group" aria-label="Filter past papers">
+          <button type="button" class="filter-pill is-active" data-paper-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-paper-filter="Official Cambridge" aria-pressed="false">Official Cambridge</button>
+          <button type="button" class="filter-pill" data-paper-filter="AS Prelim" aria-pressed="false">AS Prelim</button>
+        </div>
+
+        <div class="card-grid papers-grid" id="papers-grid"></div>
+      </section>
+
+      <!-- Tab 3: Past Paper AI Logs -->
+      <section
+        id="panel-ailogs"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-ailogs"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <h2 class="section-heading">Past Paper AI Logs</h2>
+            <p class="section-description">
+              Saved Gemini discussion logs used for past-paper review, mechanisms, and practical chemistry clarifications.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid ailog-grid" id="ailog-grid"></div>
+
+        <aside class="callout-card" aria-labelledby="ai-tip-heading">
+          <h3 class="callout-heading" id="ai-tip-heading">
+            Tip: Keep AI Responses Strictly Within the Cambridge 9701 Syllabus
+          </h3>
+          <p class="callout-subtext">
+            Paste this prompt into Gemini, ChatGPT, or Claude's custom instructions so the AI sticks to AS &amp; A Level syllabus boundaries without going out of scope.
+          </p>
+          <div class="prompt-box">
+            <div class="prompt-box-header">
+              <span class="prompt-box-label">Custom Instructions Prompt</span>
+              <button type="button" class="btn btn-primary btn-sm" id="copy-prompt-btn">
+                Copy Prompt
+              </button>
+            </div>
+            <blockquote class="prompt-text" id="ai-custom-prompt">When I ask for help regarding exam questions or material, always refer to the Cambridge AS and A Level curriculum if it is a subject that I take for my exams. I take Computer Science, Chemistry, Physics and Math at the A level and English General Paper at the AS Level. Mark clearly if you are providing context or supplementary information that is out of syllabus.</blockquote>
+          </div>
+          <p class="callout-footer">
+            <strong>How to use in Gemini:</strong> Go to Settings &gt; Personal Intelligence &gt; Instructions for Gemini
+          </p>
+        </aside>
+      </section>
+
+      <!-- Tab 4: YouTube Resources -->
+      <section
+        id="panel-youtube"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-youtube"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <h2 class="section-heading">YouTube Resources</h2>
+            <p class="section-description">
+              Curated chapter lectures, Paper 1 &amp; Paper 2 walkthroughs, and Paper 3 practical guides for Cambridge 9701.
+            </p>
+          </div>
+          <span class="result-count" id="youtube-count"></span>
+        </div>
+
+        <div class="filter-bar-simple" id="youtube-filters" role="group" aria-label="Filter YouTube resources">
+          <button type="button" class="filter-pill is-active" data-yt-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-yt-filter="Chapter Lectures" aria-pressed="false">Chapter Lectures</button>
+          <button type="button" class="filter-pill" data-yt-filter="Past Paper Walkthroughs" aria-pressed="false">Past Paper Walkthroughs</button>
+          <button type="button" class="filter-pill" data-yt-filter="Practical Guides" aria-pressed="false">Practical Guides</button>
+        </div>
+
+        <div class="card-grid youtube-grid" id="youtube-grid"></div>
+      </section>
+
+      <!-- Standalone Revision Playlist Card (Spotify) -->
+      <section class="spotify-section" aria-labelledby="spotify-heading">
+        <div class="spotify-card">
+          <div class="spotify-header">
+            <div>
+              <h2 class="spotify-heading" id="spotify-heading">Revision Playlist</h2>
+              <p class="spotify-subtext">Background study music via Spotify (separate from the Study Desk ambient noise synthesizer).</p>
+            </div>
+            <span class="category-badge">Spotify Embed</span>
+          </div>
+          <iframe
+            id="spotify-iframe"
+            class="spotify-iframe"
+            title="Revision Playlist on Spotify"
+            src="https://open.spotify.com/embed/playlist/7CzHuNfmLIGgZUASaZ9aLc?utm_source=generator&theme=0&si=3da6f28f246144ea"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner footer-stacked">
+        <div class="molecule-widget" id="molecule-widget" role="button" tabindex="0" aria-label="Molecule of the Day — click to toggle details">
+          <div class="molecule-widget-head">
+            <span class="molecule-kicker">Molecule of the Day</span>
+            <span class="molecule-mode-hint" id="molecule-mode-hint">Skeletal Formula (Click to cycle)</span>
+            <button type="button" class="btn btn-secondary btn-xs" id="shuffle-molecule-btn" title="Show another molecule">
+              Shuffle Molecule &#8635;
+            </button>
+          </div>
+          <div class="molecule-stage" id="molecule-stage">
+            <div class="molecule-svg-wrap" id="molecule-svg-wrap"></div>
+            <div class="molecule-meta">
+              <strong class="molecule-primary" id="molecule-primary">Caffeine</strong>
+              <span class="molecule-secondary" id="molecule-secondary">Click card to view IUPAC name, formula &amp; AS chemistry note</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-credits">
+          <span>Cambridge International AS Level Chemistry (9701)</span>
+          <span class="footer-divider" aria-hidden="true">&middot;</span>
+          <span>Compiled by <span id="footer-student">Owen</span></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Left Floating Sidebar: Study Desk -->
+  <button
+    type="button"
+    class="edge-tab edge-tab-left"
+    id="study-desk-toggle"
+    aria-expanded="false"
+    aria-controls="study-desk-drawer"
+  >
+    Study Desk
+  </button>
+
+  <aside
+    class="floating-drawer drawer-left"
+    id="study-desk-drawer"
+    aria-label="Study Desk"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title">Study Desk</h2>
+      <button type="button" class="modal-close-btn drawer-close-btn" id="study-desk-close" aria-label="Close Study Desk">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. Reading Tint Switcher -->
+      <section class="desk-tool" aria-labelledby="tool-tint-heading">
+        <h3 class="desk-tool-title" id="tool-tint-heading">Reading Tint</h3>
+        <div class="tint-buttons" id="tint-buttons" role="group" aria-label="Reading theme">
+          <button type="button" class="tint-btn is-active" data-theme="cream" aria-pressed="true">Warm Cream</button>
+          <button type="button" class="tint-btn" data-theme="sepia" aria-pressed="false">Warm Sepia</button>
+          <button type="button" class="tint-btn" data-theme="slate" aria-pressed="false">Night Slate</button>
+        </div>
+      </section>
+
+      <!-- 2. Exam & Focus Pacing Timer -->
+      <section class="desk-tool" aria-labelledby="tool-timer-heading">
+        <h3 class="desk-tool-title" id="tool-timer-heading">Exam &amp; Focus Timer</h3>
+        <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+        <div class="timer-presets" id="timer-presets">
+          <button type="button" class="filter-pill is-active" data-seconds="1500">25m Focus</button>
+          <button type="button" class="filter-pill" data-seconds="300">5m Break</button>
+          <button type="button" class="filter-pill" data-seconds="4500">1h 15m (9701 P1/2)</button>
+        </div>
+        <div class="desk-actions-row">
+          <button type="button" class="btn btn-primary btn-sm" id="timer-start-btn">Start</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="timer-reset-btn">Reset</button>
+        </div>
+      </section>
+
+      <!-- 3. Ambient Noise Generator -->
+      <section class="desk-tool" aria-labelledby="tool-noise-heading">
+        <h3 class="desk-tool-title" id="tool-noise-heading">Ambient Noise Generator</h3>
+        <div class="noise-modes" id="noise-modes" role="group" aria-label="Ambient sound mode">
+          <button type="button" class="filter-pill is-active" data-noise="white" aria-pressed="true">Soft White</button>
+          <button type="button" class="filter-pill" data-noise="brown" aria-pressed="false">Warm Brown</button>
+          <button type="button" class="filter-pill" data-noise="rain" aria-pressed="false">Gentle Rain</button>
+        </div>
+        <div class="noise-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="noise-toggle-btn">Play Sound</button>
+          <label class="volume-control">
+            <span class="volume-label">Vol</span>
+            <input type="range" id="noise-volume" min="0" max="100" value="35" aria-label="Ambient noise volume">
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Quick Calculation Scratchpad -->
+      <section class="desk-tool" aria-labelledby="tool-pad-heading">
+        <div class="desk-tool-head-row">
+          <h3 class="desk-tool-title" id="tool-pad-heading">Calculation Scratchpad</h3>
+          <span class="pad-saved-hint" id="pad-saved-hint">Auto-saved</span>
+        </div>
+        <label for="study-scratchpad" class="sr-only">Quick calculation scratchpad</label>
+        <textarea
+          id="study-scratchpad"
+          class="scratchpad-textarea"
+          rows="5"
+          placeholder="Jot down mole ratios, Mr sums, or past paper notes..."
+        ></textarea>
+        <div class="desk-actions-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="pad-copy-btn">Copy Notes</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pad-clear-btn">Clear</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Right Floating Drawer: 9701 Data Booklet -->
+  <button
+    type="button"
+    class="edge-tab edge-tab-right"
+    id="data-booklet-toggle"
+    aria-expanded="false"
+    aria-controls="data-booklet-drawer"
+  >
+    9701 Data Booklet
+  </button>
+
+  <aside
+    class="floating-drawer drawer-right"
+    id="data-booklet-drawer"
+    aria-label="Cambridge 9701 Data Booklet"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">9701 Data Booklet</h2>
+        <p class="drawer-subtitle">Cambridge AS Level Chemistry Quick Reference</p>
+      </div>
+      <button type="button" class="modal-close-btn drawer-close-btn" id="data-booklet-close" aria-label="Close Data Booklet">&times;</button>
+    </div>
+
+    <div class="booklet-tabs" id="booklet-tabs" role="tablist" aria-label="Data Booklet Sections">
+      <button type="button" class="booklet-tab-btn is-active" role="tab" aria-selected="true" data-booklet-tab="periodic">Periodic Table</button>
+      <button type="button" class="booklet-tab-btn" role="tab" aria-selected="false" data-booklet-tab="constants">Constants &amp; Bonds</button>
+      <button type="button" class="booklet-tab-btn" role="tab" aria-selected="false" data-booklet-tab="ir">IR Peaks</button>
+      <button type="button" class="booklet-tab-btn" role="tab" aria-selected="false" data-booklet-tab="qual">Qual Analysis</button>
+    </div>
+
+    <div class="drawer-body booklet-body" id="booklet-content">
+      <div class="booklet-panel" id="booklet-panel-periodic">
+        <div class="element-inspector" id="element-inspector">
+          <div class="inspector-symbol" id="inspector-symbol">C</div>
+          <div class="inspector-info">
+            <div class="inspector-name" id="inspector-name">6 &middot; Carbon</div>
+            <div class="inspector-ar" id="inspector-ar">Relative atomic mass A<sub>r</sub> = 12.0</div>
+          </div>
+        </div>
+        <div class="periodic-grid-wrap">
+          <div class="periodic-grid" id="periodic-grid" role="grid" aria-label="Cambridge 9701 Periodic Table Elements 1 to 36"></div>
+        </div>
+        <p class="booklet-group-label">Key Heavy Elements (9701)</p>
+        <div class="heavy-elements-row" id="heavy-elements-row"></div>
+      </div>
+
+      <div class="booklet-panel" id="booklet-panel-constants" hidden></div>
+      <div class="booklet-panel" id="booklet-panel-ir" hidden></div>
+      <div class="booklet-panel" id="booklet-panel-qual" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Resource Viewer Modal -->
+  <div
+    class="modal-overlay"
+    id="resource-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="modal-title">Resource Title</h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <div class="modal-header-actions">
+          <a
+            id="modal-open-tab"
+            class="btn btn-primary btn-sm"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in New Tab &#8599;
+          </a>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="modal-close-btn"
+            aria-label="Close resource viewer"
+            title="Close (Esc)"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- PDF Reader -->
+        <div class="pdf-viewer-wrap" id="pdf-viewer-wrap" hidden>
+          <iframe
+            id="pdf-iframe"
+            class="pdf-iframe"
+            title="PDF Resource Viewer"
+            loading="lazy"
+            allow="autoplay"
+          ></iframe>
+        </div>
+
+        <!-- Multi-Page Image Reader -->
+        <div class="image-reader-wrap" id="image-reader-wrap" hidden>
+          <div class="image-nav-bar">
+            <div class="image-nav-buttons">
+              <button type="button" class="btn btn-secondary btn-sm" id="img-prev-btn">
+                &larr; Previous
+              </button>
+              <span class="page-counter" id="img-page-counter">Page 1 of 1</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="img-next-btn">
+                Next &rarr;
+              </button>
+            </div>
+            <div class="image-jump-control">
+              <label for="img-page-select" class="jump-label">Jump to:</label>
+              <select id="img-page-select" class="page-select" aria-label="Jump to page"></select>
+            </div>
+          </div>
+
+          <div class="image-stage" id="image-stage">
+            <p class="image-loading-note" id="image-loading-note" hidden>Loading page image...</p>
+            <img
+              id="reader-image"
+              class="reader-image"
+              src=""
+              alt="Handwritten notes page"
+            >
+            <div class="image-error-box" id="image-error-box" hidden>
+              <p class="image-error-title">Preview image could not be loaded inline</p>
+              <p class="image-error-detail" id="image-error-detail"></p>
+              <a
+                id="image-error-link"
+                class="btn btn-primary btn-sm"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Page in New Tab &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
